@@ -82,23 +82,10 @@ class NCCL : public GPUParams<Dtype>,
   boost::barrier* barrier();
   void set_barrier(boost::barrier* value);
 
-  /**
-   * In single process settings, create instances without uids and
-   * call this to connect them.
-   */
-  static void InitSingleProcess(vector<NCCL<Dtype>*>* nccls);
-
-  static string new_uid();
-
-  /**
-   * Broadcast weights from rank 0 other solvers.
-   */
-  void Broadcast();
-
-  /**
-   * Single process multi-GPU.
-   */
-  void Run(const vector<int>& gpus, const char* restore);
+  void Run(const vector<int>& gpus);
+  void Prepare(const vector<int>& gpus,
+               vector<shared_ptr<P2PSync<Dtype> > >* syncs);
+  inline int initial_iter() const { return initial_iter_; }
 
  protected:
   void Init();
